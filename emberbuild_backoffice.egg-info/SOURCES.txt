@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+app/__init__.py
+app/main.py
+emberbuild_backoffice.egg-info/PKG-INFO
+emberbuild_backoffice.egg-info/SOURCES.txt
+emberbuild_backoffice.egg-info/dependency_links.txt
+emberbuild_backoffice.egg-info/requires.txt
+emberbuild_backoffice.egg-info/top_level.txt

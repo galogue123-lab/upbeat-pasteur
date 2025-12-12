@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">EmberBuild Admin Dashboard</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-semibold mb-2">Active Jobs</h2>
+        <p class="text-4xl font-bold text-amber-600">{{ data.active_jobs }}</p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-semibold mb-2">Pending Tasks</h2>
+        <p class="text-4xl font-bold text-blue-600">{{ data.pending_tasks }}</p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-semibold mb-2">Outstanding Invoices</h2>
+        <p class="text-4xl font-bold text-red-600">{{ data.outstanding_invoices }}</p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-semibold mb-2">This Month's Expenses</h2>
+        <p class="text-4xl font-bold text-green-600">${{ data.monthly_expenses }}</p>
+    </div>
+
+</div>
+
+{% endblock %}

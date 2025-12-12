@@ -1,0 +1,19 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.black-formatter",
+    "charliermarsh.ruff",
+    "ms-azuretools.vscode-docker",
+    "tamasfe.even-better-toml",
+    "redhat.vscode-yaml",
+    "mechatroner.rainbow-csv",
+    "cweijan.vscode-postgresql",
+    "ms-ossdata.vscode-postgresql",
+    "kevinysliu.fastapi-devtools",
+    "patbenatar.vscode-fastapi",
+    "continue.continue",
+    "github.copilot-chat",
+    "github.copilot"
+  ]
+}

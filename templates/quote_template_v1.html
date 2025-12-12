@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Quote {{ quote_number }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #d35400;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #d35400;
+            margin: 0;
+        }
+        .company-info {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        .quote-details {
+            margin: 30px 0;
+        }
+        .quote-details table {
+            width: 100%;
+        }
+        .quote-details td {
+            padding: 5px;
+        }
+        .quote-details td:first-child {
+            font-weight: bold;
+            width: 150px;
+        }
+        .line-items {
+            margin: 30px 0;
+        }
+        .line-items table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .line-items th {
+            background-color: #d35400;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        .line-items td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .totals {
+            margin-top: 30px;
+            float: right;
+            width: 300px;
+        }
+        .totals table {
+            width: 100%;
+        }
+        .totals td {
+            padding: 8px;
+        }
+        .totals td:first-child {
+            text-align: right;
+            font-weight: bold;
+        }
+        .totals .total-row {
+            border-top: 2px solid #d35400;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .message {
+            clear: both;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #d35400;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 11px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>EMBERBUILD</h1>
+        <div class="company-info">
+            Professional Construction & Demolition Services<br>
+            Phone: (555) 123-4567 | Email: info@emberbuild.ca
+        </div>
+    </div>
+    
+    <div class="quote-details">
+        <table>
+            <tr>
+                <td>Quote Number:</td>
+                <td><strong>{{ quote_number }}</strong></td>
+            </tr>
+            <tr>
+                <td>Date:</td>
+                <td>{{ quote.created_at.strftime('%B %d, %Y') }}</td>
+            </tr>
+            {% if valid_until %}
+            <tr>
+                <td>Valid Until:</td>
+                <td>{{ valid_until.strftime('%B %d, %Y') }}</td>
+            </tr>
+            {% endif %}
+        </table>
+    </div>
+    
+    <div class="line-items">
+        <h3>Quote Details</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Qty</th>
+                    <th>Unit</th>
+                    <th>Unit Price</th>
+                    <th style="text-align: right;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in quote.line_items %}
+                <tr>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.unit or '-' }}</td>
+                    <td>${{ "%.2f"|format(item.unit_price) }}</td>
+                    <td style="text-align: right;">${{ "%.2f"|format(item.line_total) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="totals">
+        <table>
+            <tr>
+                <td>Subtotal:</td>
+                <td style="text-align: right;">${{ "%.2f"|format(subtotal) }}</td>
+            </tr>
+            <tr>
+                <td>Tax (HST):</td>
+                <td style="text-align: right;">${{ "%.2f"|format(tax) }}</td>
+            </tr>
+            <tr class="total-row">
+                <td>TOTAL:</td>
+                <td style="text-align: right;">${{ "%.2f"|format(total) }}</td>
+            </tr>
+        </table>
+    </div>
+    
+    {% if client_message %}
+    <div class="message">
+        <h4>Additional Information:</h4>
+        <p>{{ client_message }}</p>
+    </div>
+    {% endif %}
+    
+    <div class="footer">
+        <p>Thank you for your business!</p>
+        <p>This quote is valid until {{ valid_until.strftime('%B %d, %Y') if valid_until else 'the end of the month' }}.</p>
+        <p>EmberBuild | Professional Services | www.emberbuild.ca</p>
+    </div>
+</body>
+</html>
