@@ -1,10 +1,15 @@
 """Job cost model."""
 
+from __future__ import annotations
+
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
 from sqlmodel import Field, Relationship, SQLModel
+
+if TYPE_CHECKING:
+    from app.models.job import Job
 
 
 class JobCost(SQLModel, table=True):
@@ -26,4 +31,4 @@ class JobCost(SQLModel, table=True):
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
     # Relationships
-    job: "Job" = Relationship(back_populates="costs")  # noqa: F821
+    job: Job = Relationship(back_populates="costs")

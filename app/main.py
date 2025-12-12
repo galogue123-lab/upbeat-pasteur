@@ -128,6 +128,32 @@ async def global_exception_handler(request: Request, exc: Exception) -> JSONResp
     )
 
 
+@app.get("/")
+def root() -> JSONResponse:
+    """
+    Root endpoint - redirects to /admin/
+
+    Returns:
+        JSONResponse: Redirect to /admin/
+    """
+    from fastapi.responses import RedirectResponse
+
+    return RedirectResponse(
+        url="/admin/", status_code=status.HTTP_307_TEMPORARY_REDIRECT
+    )
+
+
+@app.get("/healthz")
+def healthz() -> dict[str, str]:
+    """
+    Health check endpoint.
+
+    Returns:
+        dict: Status with "ok"
+    """
+    return {"status": "ok"}
+
+
 @app.get("/health")
 def health_check() -> dict[str, str]:
     """
